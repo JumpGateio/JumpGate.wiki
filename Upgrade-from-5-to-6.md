@@ -76,7 +76,7 @@ Inertia has changed the way it does forms.  Not major changes, but still good to
 
 **Old Version: data**
 
-```vue
+```javascript
 
     data()
     {
@@ -91,7 +91,7 @@ Inertia has changed the way it does forms.  Not major changes, but still good to
 
 ** New Version: data**
 
-```vue
+```javascript
     import {useForm} from "@inertiajs/vue3";
 
     data()
