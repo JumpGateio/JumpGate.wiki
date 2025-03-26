@@ -74,19 +74,25 @@ export default defineComponent({
 
 Inertia has changed the way it does forms.  Not major changes, but still good to know before hand.
 
-**Old Version: data**
+**Old Version**
 
 ```javascript
-
     data()
     {
       return {
-        form: this.$inertia.form({
+        form: useForm({
           email:    null,
           password: null,
         })
       }
     },
+
+    methods: {
+      submit()
+      {
+        this.form.post(this.route('auth.login'))
+      }
+    }
 ```
 
 ** New Version: data**
@@ -103,4 +109,11 @@ Inertia has changed the way it does forms.  Not major changes, but still good to
         })
       }
     },
+
+    methods: {
+      submit()
+      {
+        form.post(route('auth.login'))
+      }
+    }
 ```
