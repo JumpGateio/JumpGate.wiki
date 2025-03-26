@@ -95,7 +95,7 @@ Inertia has changed the way it does forms.  Not major changes, but still good to
     }
 ```
 
-** New Version: data**
+** New Version**
 
 ```javascript
     import {useForm} from "@inertiajs/vue3";
