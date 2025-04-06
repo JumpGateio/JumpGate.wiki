@@ -1,5 +1,9 @@
 # Changes
 
+## Websockets
+
+We use reverb now for handling sockets.  To get this running, make sure you run `php artisan reverb:start --debug` on your local env.  If you want details in pulse as well, run `php artisan pulse:check` in another terminal.
+
 ## Vue
 
 ### Components
@@ -10,10 +14,9 @@ When defining the base pieces of your vue component, there are some changes that
 
 A few things need to change.
 
-1. Wrap everything in the export default in `defineComponent()`.  You will also have to pull this in from Vue.
-2. Set the lang attribute to `ts`.  This is needed to properly import files and properly use the code below.
-3. When importing other vue components, add the `.vue` at the end.  Previously this could be left off, but that is no longer the case.
-4. To use inertia persistent layouts, just set `layout: ` to the vue file.  We used the full render version previously, but the shorthand works fine now.
+1. Use `<script setup>` to start your javascript section.
+2. When importing other vue components, add the `.vue` at the end.  Previously this could be left off, but that is no longer the case.
+2. To use inertia persistent layouts, just set `defineOptions({layout: Layout})` to the vue file.  We used the full render version previously, but the shorthand works fine now.
 
 **Old Version**
 
@@ -44,29 +47,17 @@ A few things need to change.
 ** New Version**
 
 ```vue
-<script lang="ts">
-import {defineComponent} from "vue"
+<script setup>
 import Layout from "@/Shared/Layout.vue"
 
-export default defineComponent({
-  name: 'Home-Index',
+const name = 'Home-Index';
 
-  layout: Layout,
+defineOptions({layout: Layout})
 
-  props: {
-    loggedIn: Boolean,
-  },
-
-  data() {
-    return {
-      //
-    }
-  },
-
-  methods: {
-    //
-  }
-})
+const props = defineProps({
+  loggedIn: Boolean,
+});
+</script>
 </script>
 ```
 
@@ -100,20 +91,30 @@ Inertia has changed the way it does forms.  Not major changes, but still good to
 ```javascript
     import {useForm} from "@inertiajs/vue3";
 
-    data()
-    {
-      return {
-        form: useForm({
-          email:    null,
-          password: null,
-        })
-      }
-    },
+    const form = useForm({
+      email:    null,
+      password: null,
+    })
 
-    methods: {
-      submit()
+    function submit()
       {
         form.post(route('auth.login'))
       }
     }
 ```
+
+### Broadcasting
+
+Server-side, this still works the same.  Client-side it gets somewhat odd.
+
+```javascript
+onMounted(() => {
+  Echo.channel(`testing`)
+    .listen('TestBroadcasting', (e) => {
+      console.log('got event');
+      console.log(e);
+    });
+});
+```
+
+You still use echo like you always have otherwise.  The echo config is pulled in with the `app.ts` file pulling in `echo.js`.
