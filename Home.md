@@ -7,5 +7,6 @@
 ### Login
 
 | With Social Auth Enabled | Without Social Auth |
+| ======================== | =================== |
 | ![image](https://github.com/user-attachments/assets/bb2e92e6-8383-4ce3-b47a-85d9858afb27) | 
 ![image](https://github.com/user-attachments/assets/c0605fca-3c42-4fd7-ae46-ca249b06cd21) |
