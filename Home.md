@@ -19,3 +19,11 @@ With Social Auth Enabled | Without Social Auth
 ### User blocked
 
 ![image](https://github.com/user-attachments/assets/f3f5fd2e-1711-4854-b2cd-ff0437329f85)
+
+## Admin Area
+### Dashboard
+
+![image](https://github.com/user-attachments/assets/be6a9b91-cb8a-49f1-8b98-77d6e5550427)
+
+### Users
+#### Index
