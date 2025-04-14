@@ -27,3 +27,11 @@ With Social Auth Enabled | Without Social Auth
 
 ### Users
 #### Index
+
+![image](https://github.com/user-attachments/assets/5d1059f4-74cd-4d79-bfbc-591ab98d6c8b)
+
+### User Status
+#### Index
+
+![image](https://github.com/user-attachments/assets/0c422843-3986-4e32-b13f-1d0e621695f6)
+
