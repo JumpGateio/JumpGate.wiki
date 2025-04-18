@@ -30,6 +30,10 @@ With Social Auth Enabled | Without Social Auth
 
 ![image](https://github.com/user-attachments/assets/5d1059f4-74cd-4d79-bfbc-591ab98d6c8b)
 
+#### Show
+
+![image](https://github.com/user-attachments/assets/9c6701fd-1d8a-4f2f-adf2-75aa1a44c5a2)
+
 ### User Status
 #### Index
 
